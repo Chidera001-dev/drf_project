@@ -37,7 +37,7 @@ class PostViewSet(viewsets.ViewSet):
         return Response(serializer.data)
     
     def create(self, request):
-        serializer = PostSerializer(data=request.data)  # ✅ use request.data
+        serializer = PostSerializer(data=request.data) 
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -47,9 +47,6 @@ class PostViewSet(viewsets.ViewSet):
         pass  # also do for retrieve and delete, only need the code from class based views
         
     
-
-
-
 
 # mixins
 class genericApiView(generics.GenericAPIView, mixins.ListModelMixin, mixins.CreateModelMixin, mixins.UpdateModelMixin, mixins.RetrieveModelMixin, mixins.DestroyModelMixin):
@@ -86,7 +83,7 @@ class PostsAPIView(APIView):
         return Response(serializer.data)
     
     def post(self,request):
-        serializer = PostSerializer(data=request.data)  # ✅ use request.data
+        serializer = PostSerializer(data=request.data)  
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -131,26 +128,26 @@ def PostsView(request):
         return Response(serializer.data)
 
     elif request.method == "POST":
-        serializer = PostSerializer(data=request.data)  # ✅ use request.data
+        serializer = PostSerializer(data=request.data)  
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(['GET', 'PUT', 'DELETE'])  # ✅ fixed comma
+@api_view(['GET', 'PUT', 'DELETE'])  
 def posts_detail(request, pk):
     try:
         post = Post.objects.get(pk=pk)
     except Post.DoesNotExist:
-        return Response(status=status.HTTP_404_NOT_FOUND)  # ✅ consistent status
+        return Response(status=status.HTTP_404_NOT_FOUND) 
 
     if request.method == 'GET':
         serializer = PostSerializer(post)
         return Response(serializer.data)
 
     elif request.method == 'PUT':
-        serializer = PostSerializer(post, data=request.data)  # ✅ use request.data
+        serializer = PostSerializer(post, data=request.data)  
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
@@ -158,7 +155,7 @@ def posts_detail(request, pk):
 
     elif request.method == 'DELETE':
         post.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)  # ✅ consistent status
+        return Response(status=status.HTTP_204_NO_CONTENT)  
 
 
 
